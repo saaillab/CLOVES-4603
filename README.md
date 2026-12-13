@@ -5,7 +5,8 @@
 [![Project Page](https://img.shields.io/badge/Project%20Page-Live-14532d)](https://saaillab.github.io/CLOVES-4603/)
 [![SAAIL Lab Summary](https://img.shields.io/badge/SAAIL%20Lab-CVPR%202026%20V4A-0f172a)](https://saaillab.github.io/papers/cloves-4603/)
 [![OpenReview PDF](https://img.shields.io/badge/OpenReview-PDF-b45309)](https://openreview.net/pdf?id=V1UbAtXS4M)
-[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC_BY--NC_4.0-14532d.svg)](LICENSE)
+[![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-14532d.svg)](LICENSE)
+[![Data License: CC BY-NC 4.0](https://img.shields.io/badge/Data%20License-CC_BY--NC_4.0-0f172a.svg)](DATA_LICENSE.md)
 
 **Authors:** Innocent Nyalala, Patrick Vincent Ndowo  
 **Affiliation:** SAAIL Lab, School of Engineering and Science, Indian Institute of Technology Madras Zanzibar, Tanzania  
@@ -24,7 +25,7 @@ We introduce **CLOVES-4603**, the first public benchmark dataset for automated c
 
 1. **First Public Multi-Grade Zanzibar Clove Benchmark (`N = 4,603`):** Grounded directly in regulatory ZSTC commercial inspection criteria spanning **Grades 1 through 4** (`mpeta` / defect fractions governing over 53% farmgate price spreads).
 2. **Lot-Aware 70/10/20 Stratification:** Prevents visual near-duplicate capture leakage across bulk inspection batches over five deterministic seeds.
-3. **Five-Family Empirical Trade-off:** Bridges classical hand-crafted Haralick/LBP descriptors (`92.94%`, zero GPU required), frozen foundation probes (`DINOv2` `94.90%`), mobile CNNs (`MobileNetV3-Large` `99.35%`), and heavyweight backbones (`ResNet-50` `99.67%`).
+3. **Five-Family Empirical Trade-off:** Bridges classical hand-designed Haralick/LBP descriptors (`92.94%`, zero GPU required), frozen foundation probes (`DINOv2` `94.90%`), mobile CNNs (`MobileNetV3-Large` `99.35%`), and heavyweight backbones (`ResNet-50` `99.67%`).
 4. **Statistical Rigor:** Reports 5-seed macro-F1 and bootstrap 95% confidence intervals across all model families (`n = 921` held-out test images).
 
 ---
@@ -57,14 +58,14 @@ We introduce **CLOVES-4603**, the first public benchmark dataset for automated c
 ## Acquisition Protocol, Feature Extraction & Split Verification
 
 1. **Controlled Warehouse Imaging & Lot Isolation:** All `4,603` square `224 x 224` RGB samples originate from certified inspection lots at the Saateni warehouse (ZSTC, Unguja, Zanzibar). Lot identifiers are locked strictly inside either the training (`70%`), validation (`10%`), or held-out test (`20%`, `n = 921`) partition so no repeated imaging session spans split boundaries.
-2. **Classical Hand-Crafted Descriptor Bank:** Zero-GPU baselines fuse Gray-Level Co-occurrence Matrix (`GLCM`) Haralick statistics across multi-angle offsets, Gray-Level Run-Length Matrix (`GLRLM`) heterogeneity descriptors, and rotation-invariant Uniform Local Binary Patterns (`LBP`) before `StandardScaler` normalization and RBF-kernel SVM classification.
+2. **Classical Texture Descriptor Bank:** Zero-GPU baselines fuse Gray-Level Co-occurrence Matrix (`GLCM`) Haralick statistics across multi-angle offsets, Gray-Level Run-Length Matrix (`GLRLM`) heterogeneity descriptors, and rotation-invariant Uniform Local Binary Patterns (`LBP`) before `StandardScaler` normalization and RBF-kernel SVM classification.
 3. **Transfer Learning & Calibration Hygiene:** Deep vision backbones (`MobileNetV3-Large`, `ResNet-50`, and frozen `DINOv2 ViT-B/14`) undergo 5-seed reproducibility sweeps with paired macro-F1 evaluation and bootstrap `95%` confidence interval estimation on the identical `921`-image held-out partition.
 
 ---
 
 ## Limitations & Responsible Commodity Deployment Scope
 
-- **Warehouse Illumination Sensitivity:** As demonstrated in companion SAAIL Lab confounding probes, standalone unmasked classifiers remain sensitive to inspection-tray surface texture and lighting shifts when buds are not foreground-segmented prior to grading.
+- **Warehouse Illumination Sensitivity:** Standalone unmasked classifiers remain sensitive to inspection-tray surface texture and lighting shifts when buds are not foreground-segmented prior to grading.
 - **Regional Botanical Scope:** Samples capture Unguja and Pemba commercial clove harvests graded under ZSTC standards and require local re-calibration before deployment on Malagasy, Indonesian, or Comorian export lots.
 - **Advisory Decision Support:** `CLOVES-4603` benchmarks are released exclusively for quality-control research and cooperative inspector decision support, preserving fair farmgate pricing transparency across smallholder producers.
 
@@ -74,7 +75,6 @@ We introduce **CLOVES-4603**, the first public benchmark dataset for automated c
 
 - **Explanation Evidence Ratio (ETRI Journal 2026):** Proves segmentation-first compositional interpretability attains `100% EER` and `99.45% F1` on CLOVES-4603 (`DOI: 10.4218/etrij.2026-0225`) -> [Paper Page](https://saaillab.github.io/papers/clove-xai-etri2026/)
 - **Participatory Co-Design (ACM AfriCHI 2025):** *"From Art to Algorithms: Co-Designing AI for Clove Grading with Zanzibar Indigenous Experts"* -> [Paper Page](https://saaillab.github.io/papers/clove-codesign-africhi2025/)
-- **Capture-Session Confounding Audit (Under Review):** Proves background-swap override risks when grading buds without foreground segmentation -> [Paper Page](https://saaillab.github.io/papers/capture-session-confounding-cloves/)
 - **Mobile Deployment (`Ubora-AI`):** Offline Flutter + TFLite INT8 inspection prototype -> [Project Website](https://saaillab.github.io/projects/ubora-ai/)
 
 ---
@@ -85,12 +85,8 @@ We introduce **CLOVES-4603**, the first public benchmark dataset for automated c
 CLOVES-4603/
 ├── README.md
 ├── LICENSE
+├── DATA_LICENSE.md
 ├── CITATION.cff
-├── session_confounding_probes/                # Causal session-confound validation suite
-│   ├── session_tests.py
-│   ├── confound_check.py
-│   ├── clove_validation.py
-│   └── mechanism_check.py
 └── docs/
     ├── index.html                                 # Standalone CVPR 2026 project page
     └── assets/
@@ -118,7 +114,7 @@ CLOVES-4603/
 
 ## License
 
-&copy; 2026 Innocent Nyalala & SAAIL Lab, Indian Institute of Technology Madras Zanzibar. Released under [CC BY-NC 4.0](LICENSE).
+&copy; 2026 Innocent Nyalala & SAAIL Lab, Indian Institute of Technology Madras Zanzibar. Source code is licensed under the [MIT License](LICENSE); benchmark documentation and visual assets are released under [CC BY-NC 4.0](DATA_LICENSE.md).
 
 
 Maintained by **[SAAIL Lab](https://saaillab.github.io/)** · School of Engineering and Science, Indian Institute of Technology Madras Zanzibar · PI: **[Innocent Nyalala](https://www.iitmz.ac.in/schools/engineering-and-science/faculty/prof-innocent-nyalala)**.

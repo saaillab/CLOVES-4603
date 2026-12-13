@@ -24,7 +24,7 @@ We introduce **CLOVES-4603**, the first public benchmark dataset for automated c
 ## Key Contributions
 
 1. **First Public Multi-Grade Zanzibar Clove Benchmark (`N = 4,603`):** Grounded directly in regulatory ZSTC commercial inspection criteria spanning **Grades 1 through 4** (`mpeta` / defect fractions governing over 53% farmgate price spreads).
-2. **Lot-Aware 70/10/20 Stratification:** Prevents visual near-duplicate capture leakage across bulk inspection batches over five deterministic seeds.
+2. **Lot-Aware 70/10/20 Stratification:** Prevents visual near-duplicate session leakage across bulk inspection batches over five deterministic seeds.
 3. **Five-Family Empirical Trade-off:** Bridges classical hand-designed Haralick/LBP descriptors (`92.94%`, zero GPU required), frozen foundation probes (`DINOv2` `94.90%`), mobile CNNs (`MobileNetV3-Large` `99.35%`), and heavyweight backbones (`ResNet-50` `99.67%`).
 4. **Statistical Rigor:** Reports 5-seed macro-F1 and bootstrap 95% confidence intervals across all model families (`n = 921` held-out test images).
 
@@ -34,7 +34,7 @@ We introduce **CLOVES-4603**, the first public benchmark dataset for automated c
 
 | Model Family | Feature / Backbone Architecture | Test Accuracy (%) | Deployment Profile |
 |---|---|---:|---|
-| Classical Shape Gradient | `HOG + SVM` | 32.68 | Fails to capture fine dried-calyx surface texture |
+| Classical Shape Gradient | `HOG + SVM` | 32.68 | Fails to resolve fine dried-calyx surface texture |
 | Classical Texture Fusion | `GLCM + GLRLM + LBP + RBF-SVM` | **92.94** | Strong zero-GPU baseline for CPU embedded hardware |
 | Frozen Self-Supervised | `DINOv2 ViT-B/14 (Linear Probe)` | **94.90** | Competitive label-free feature representation |
 | Lightweight Fine-Tuned CNN | `MobileNetV3-Large` | **99.35** | Smartphone & offline Android/Flutter inference |
@@ -66,16 +66,16 @@ We introduce **CLOVES-4603**, the first public benchmark dataset for automated c
 ## Limitations & Responsible Commodity Deployment Scope
 
 - **Warehouse Illumination Sensitivity:** Standalone unmasked classifiers remain sensitive to inspection-tray surface texture and lighting shifts when buds are not foreground-segmented prior to grading.
-- **Regional Botanical Scope:** Samples capture Unguja and Pemba commercial clove harvests graded under ZSTC standards and require local re-calibration before deployment on Malagasy, Indonesian, or Comorian export lots.
+- **Regional Botanical Scope:** Samples cover Unguja and Pemba commercial clove harvests graded under ZSTC standards and require local re-calibration before deployment on Malagasy, Indonesian, or Comorian export lots.
 - **Advisory Decision Support:** `CLOVES-4603` benchmarks are released exclusively for quality-control research and cooperative inspector decision support, preserving fair farmgate pricing transparency across smallholder producers.
 
 ---
 
 ## Companion Publications & Benchmarks
 
-- **Explanation Evidence Ratio (ETRI Journal 2026):** Proves segmentation-first compositional interpretability attains `100% EER` and `99.45% F1` on CLOVES-4603 (`DOI: 10.4218/etrij.2026-0225`) -> [Paper Page](https://saaillab.github.io/papers/clove-xai-etri2026/)
-- **Participatory Co-Design (ACM AfriCHI 2025):** *"From Art to Algorithms: Co-Designing AI for Clove Grading with Zanzibar Indigenous Experts"* -> [Paper Page](https://saaillab.github.io/papers/clove-codesign-africhi2025/)
-- **Mobile Deployment (`Ubora-AI`):** Offline Flutter + TFLite INT8 inspection prototype -> [Project Website](https://saaillab.github.io/projects/ubora-ai/)
+- **Explanation Evidence Ratio (ETRI Journal 2026):** Proves segmentation-first compositional interpretability attains `100% EER` and `99.45% F1` on CLOVES-4603 (`DOI: 10.4218/etrij.2026-0225`) ([Paper Page](https://saaillab.github.io/papers/clove-xai-etri2026/))
+- **Participatory Co-Design (ACM AfriCHI 2025):** *"From Art to Algorithms: Co-Designing AI for Clove Grading with Zanzibar Indigenous Experts"* ([Paper Page](https://saaillab.github.io/papers/clove-codesign-africhi2025/))
+- **Mobile Deployment (`Ubora-AI`):** Offline Flutter + TFLite INT8 inspection prototype ([Project Website](https://saaillab.github.io/projects/ubora-ai/))
 
 ---
 
